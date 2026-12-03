@@ -1,0 +1,98 @@
+# n8n-nodes-roboflow
+
+The official [n8n](https://n8n.io/) community nodes for [RoboFlow Studio](https://roboflows.studio), the AI customer-service platform for WhatsApp, Instagram and Facebook.
+
+Use them to start workflows when an order, ticket or message arrives, to answer customers from n8n, and to keep your RoboFlow sheets up to date.
+
+- [Nodes](#nodes)
+- [Installation](#installation)
+- [Credentials](#credentials)
+- [Which trigger to use](#which-trigger-to-use)
+- [Operations](#operations)
+- [Compatibility](#compatibility)
+- [Development](#development)
+- [Security](#security)
+
+## Nodes
+
+| Node | What it does |
+|---|---|
+| **RoboFlow Trigger** | Starts the workflow the moment an event happens. RoboFlow calls n8n, so n8n must have a public https address. The node adds its webhook in RoboFlow when you publish the workflow and removes it when you unpublish it. Every call is checked with its signature. |
+| **RoboFlow Poll Trigger** | Checks RoboFlow for new events on a schedule you choose. Works anywhere, n8n on your own computer included. |
+| **RoboFlow** | Gets and answers chats, creates and updates orders and tickets, and writes rows to sheets. It can also be used as a tool by an n8n AI Agent. |
+
+Events: Order Created, Order Updated, Ticket Created, Ticket Updated, Message Received, Message Reply Needed, Message Sent, Conversation Taken Over, Conversation Handed Back, Conversation Flagged as Bot, Comment Received, Credits Low.
+
+## Installation
+
+- **n8n on a server or your computer:** Settings → Community Nodes → Install → `n8n-nodes-roboflow`. See the [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **n8n Cloud:** search for "RoboFlow" in the nodes panel once the package is verified by n8n.
+
+## Credentials
+
+1. In RoboFlow open **Integrations → API keys → Create key**. The key is shown once; copy it.
+2. Tick only what the workflow needs:
+
+   | To use | Tick |
+   |---|---|
+   | RoboFlow Trigger | Add and remove webhooks |
+   | RoboFlow Poll Trigger | Read events |
+   | Get a conversation, order or ticket; the sheet lists | Read the project |
+   | Send Message | Send messages |
+   | Take Over, Hand Back | Take over and hand back chats |
+   | Create or update orders | Create and edit orders |
+   | Create or update tickets | Create and edit tickets |
+   | Create or Update sheet rows | Update sheet rows |
+
+3. In n8n create a **RoboFlow API** credential and paste the key. Keep the Base URL as it is. **Test** shows the project the key belongs to.
+
+Revoking the key in RoboFlow stops every workflow that uses it.
+
+## Which trigger to use
+
+| Your n8n | Use |
+|---|---|
+| n8n Cloud | RoboFlow Trigger |
+| n8n on a server with a public https address | RoboFlow Trigger |
+| n8n on your own computer, or behind a firewall | RoboFlow Poll Trigger |
+
+RoboFlow refuses webhook addresses on a private network (for example `localhost` or `192.168.x.x`); the error says to use the Poll Trigger.
+
+The Poll Trigger starts from the moment the workflow is published; it never replays older events. RoboFlow keeps events for 7 days, so a workflow that was off for longer than that misses the oldest ones.
+
+Webhooks added by the node show on the RoboFlow Integrations page as "Added by the n8n node" and count toward the plan's connection limit. **Message Reply Needed** (n8n answers the customers instead of the AI) is on the Developer and God plans, and one connection per project may use it.
+
+## Operations
+
+**Conversation**: Get · Send Message (text) · Take Over (pause the AI, 5 to 1440 minutes) · Hand Back (to the AI)
+
+**Order** and **Ticket**: Create · Get (by number) · Update (cells and status)
+
+**Sheet**: Create or Update rows. Rows whose key column matches are updated, the others are added (turn off **Add Missing Rows** to only update). Each input item is one row; up to 500 rows go in one call.
+
+Messages, orders and tickets are sent with an `Idempotency-Key`, so if n8n retries the same item RoboFlow returns the first answer instead of sending a second message or adding a second record.
+
+## Compatibility
+
+Built with `@n8n/node-cli` and the n8n nodes API version 1. Use a current n8n release.
+
+## Development
+
+```bash
+npm ci
+npm test        # build, then the unit tests
+npm run lint    # n8n community node rules
+npm run dev     # n8n with the nodes loaded, on http://localhost:5678 (needs Docker)
+```
+
+Without Docker, run your own n8n with `N8N_DEV_RELOAD=true` and `N8N_USER_FOLDER=~/.n8n-node-cli`, then `npm run dev -- --external-n8n`.
+
+Releases are published to npm from GitHub Actions with provenance (`.github/workflows/publish.yml`) when a version tag is pushed.
+
+## Security
+
+Please report security problems privately; see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
