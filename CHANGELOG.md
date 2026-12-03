@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0
+## 0.1.1
+
+First published version. The 0.1.0 tag was never published: npm needs a new package to be marked public before it signs it with provenance, so `publishConfig` now sets `access: public` and `provenance: true`.
+
+## 0.1.0 (not published)
 
 First version.
 
