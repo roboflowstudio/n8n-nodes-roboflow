@@ -7,6 +7,12 @@ updates:
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
+    # @n8n/node-cli pins these; a major jump breaks lint and build until n8n supports it
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'

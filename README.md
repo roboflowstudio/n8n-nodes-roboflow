@@ -1,4 +1,14 @@
-# n8n-nodes-roboflow
+<p align="center">
+  <img src="icons/roboflow.svg" width="96" height="96" alt="RoboFlow Studio">
+</p>
+
+<h1 align="center">n8n-nodes-roboflow</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/n8n-nodes-roboflow"><img src="https://img.shields.io/npm/v/n8n-nodes-roboflow?label=npm" alt="npm version"></a>
+  <a href="https://github.com/roboflowstudio/n8n-nodes-roboflow/actions/workflows/ci.yml"><img src="https://github.com/roboflowstudio/n8n-nodes-roboflow/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
 
 The official [n8n](https://n8n.io/) community nodes for [RoboFlow Studio](https://roboflows.studio), the AI customer-service platform for WhatsApp, Instagram and Facebook.
 

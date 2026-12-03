@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/roboflowstudio/n8n-nodes-roboflow/security/advisories/new
+    about: Please report security problems privately.
+  - name: RoboFlow Studio support
+    url: https://roboflows.studio
+    about: Questions about your RoboFlow account, plan or channels.
