@@ -28,7 +28,7 @@ const sameEvents = (a: unknown, b: string[]) =>
 
 export class RoboFlowTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'RoboFlow Trigger',
+		displayName: 'RoboFlow Studio Trigger',
 		name: 'roboFlowTrigger',
 		icon: { light: 'file:../../icons/roboflow.svg', dark: 'file:../../icons/roboflow.dark.svg' },
 		group: ['trigger'],
@@ -36,7 +36,7 @@ export class RoboFlowTrigger implements INodeType {
 		subtitle: '={{$parameter["events"].join(", ")}}',
 		description: 'Starts the workflow the moment something happens in RoboFlow',
 		defaults: {
-			name: 'RoboFlow Trigger',
+			name: 'RoboFlow Studio Trigger',
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
@@ -57,7 +57,7 @@ export class RoboFlowTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'RoboFlow must reach this n8n over the internet (n8n Cloud or n8n on a server with a public https address). For n8n on your own computer use the RoboFlow Poll Trigger. The API key needs "Add and remove webhooks".',
+					'RoboFlow must reach this n8n over the internet (n8n Cloud or n8n on a server with a public https address). For n8n on your own computer use the RoboFlow Studio Poll Trigger. The API key needs "Add and remove webhooks".',
 				name: 'notice',
 				type: 'notice',
 				default: '',

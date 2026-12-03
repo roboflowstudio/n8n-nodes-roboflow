@@ -14,7 +14,7 @@ interface PollState extends IDataObject {
 
 export class RoboFlowPollTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'RoboFlow Poll Trigger',
+		displayName: 'RoboFlow Studio Poll Trigger',
 		name: 'roboFlowPollTrigger',
 		icon: { light: 'file:../../icons/roboflow.svg', dark: 'file:../../icons/roboflow.dark.svg' },
 		group: ['trigger'],
@@ -22,7 +22,7 @@ export class RoboFlowPollTrigger implements INodeType {
 		subtitle: '={{$parameter["events"].join(", ")}}',
 		description: 'Checks RoboFlow for new events on a schedule. Works with n8n on your own computer.',
 		defaults: {
-			name: 'RoboFlow Poll Trigger',
+			name: 'RoboFlow Studio Poll Trigger',
 		},
 		polling: true,
 		inputs: [],

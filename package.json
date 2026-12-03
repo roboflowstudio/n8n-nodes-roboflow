@@ -1,11 +1,11 @@
 {
-	"name": "n8n-nodes-roboflow",
+	"name": "n8n-nodes-roboflowstudio",
 	"version": "0.1.0",
 	"description": "n8n nodes for RoboFlow Studio: start workflows from orders, tickets and chats, answer customers, and update sheets.",
 	"license": "MIT",
-	"homepage": "https://github.com/roboflowstudio/n8n-nodes-roboflow#readme",
+	"homepage": "https://github.com/roboflowstudio/n8n-nodes-roboflowstudio#readme",
 	"bugs": {
-		"url": "https://github.com/roboflowstudio/n8n-nodes-roboflow/issues"
+		"url": "https://github.com/roboflowstudio/n8n-nodes-roboflowstudio/issues"
 	},
 	"keywords": [
 		"n8n-community-node-package",
@@ -22,7 +22,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/roboflowstudio/n8n-nodes-roboflow.git"
+		"url": "git+https://github.com/roboflowstudio/n8n-nodes-roboflowstudio.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",

@@ -30,6 +30,6 @@ body:
     attributes:
       label: Versions
       description: n8n version, package version, and whether n8n runs on n8n Cloud, a server or your computer.
-      placeholder: n8n 2.x, n8n-nodes-roboflow 0.1.0, n8n Cloud
+      placeholder: n8n 2.x, n8n-nodes-roboflowstudio 0.1.0, n8n Cloud
     validations:
       required: true

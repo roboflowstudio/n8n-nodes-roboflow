@@ -37,7 +37,7 @@ const recordPath = (resource: string) => (resource === 'ticket' ? 'tickets' : 'o
 
 export class RoboFlow implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'RoboFlow',
+		displayName: 'RoboFlow Studio',
 		name: 'roboFlow',
 		icon: { light: 'file:../../icons/roboflow.svg', dark: 'file:../../icons/roboflow.dark.svg' },
 		group: ['output'],
@@ -45,7 +45,7 @@ export class RoboFlow implements INodeType {
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Answer chats, add orders and tickets, and update sheets in RoboFlow',
 		defaults: {
-			name: 'RoboFlow',
+			name: 'RoboFlow Studio',
 		},
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],

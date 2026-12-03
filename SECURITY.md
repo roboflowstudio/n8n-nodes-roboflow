@@ -16,5 +16,5 @@ Only the latest published version gets security fixes.
 ## How the nodes handle secrets
 
 - The API key is stored in an n8n credential (encrypted by n8n) and sent only as `Authorization: Bearer` to the RoboFlow address in that credential.
-- The RoboFlow Trigger keeps its webhook's signing secret in the workflow's static data and refuses any call whose `x-roboflow-signature` does not match or is older than five minutes.
+- The RoboFlow Studio Trigger keeps its webhook's signing secret in the workflow's static data and refuses any call whose `x-roboflow-signature` does not match or is older than five minutes.
 - The package has no runtime dependencies.

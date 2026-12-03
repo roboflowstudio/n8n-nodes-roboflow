@@ -1,17 +1,17 @@
 {
-	"node": "n8n-nodes-roboflow.roboFlowPollTrigger",
+	"node": "n8n-nodes-roboflowstudio.roboFlowPollTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication", "Sales"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/roboflowstudio/n8n-nodes-roboflow?tab=readme-ov-file#credentials"
+				"url": "https://github.com/roboflowstudio/n8n-nodes-roboflowstudio?tab=readme-ov-file#credentials"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/roboflowstudio/n8n-nodes-roboflow?tab=readme-ov-file"
+				"url": "https://github.com/roboflowstudio/n8n-nodes-roboflowstudio?tab=readme-ov-file"
 			}
 		]
 	}

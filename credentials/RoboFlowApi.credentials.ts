@@ -3,11 +3,11 @@ import type { IAuthenticateGeneric, Icon, ICredentialTestRequest, ICredentialTyp
 export class RoboFlowApi implements ICredentialType {
 	name = 'roboFlowApi';
 
-	displayName = 'RoboFlow API';
+	displayName = 'RoboFlow Studio API';
 
 	icon: Icon = { light: 'file:../icons/roboflow.svg', dark: 'file:../icons/roboflow.dark.svg' };
 
-	documentationUrl = 'https://github.com/roboflowstudio/n8n-nodes-roboflow?tab=readme-ov-file#credentials';
+	documentationUrl = 'https://github.com/roboflowstudio/n8n-nodes-roboflowstudio?tab=readme-ov-file#credentials';
 
 	properties: INodeProperties[] = [
 		{
