@@ -6,7 +6,6 @@ const { createHmac } = require('node:crypto');
 const lib = require('../dist/nodes/RoboFlow/GenericFunctions.js');
 const { RoboFlow } = require('../dist/nodes/RoboFlow/RoboFlow.node.js');
 const { RoboFlowTrigger } = require('../dist/nodes/RoboFlowTrigger/RoboFlowTrigger.node.js');
-const { RoboFlowPollTrigger } = require('../dist/nodes/RoboFlowPollTrigger/RoboFlowPollTrigger.node.js');
 const { RoboFlowApi } = require('../dist/credentials/RoboFlowApi.credentials.js');
 
 const SECRET = `whsec_${'ab'.repeat(32)}`;
@@ -200,52 +199,6 @@ describe('RoboFlow Trigger', () => {
 		const noSecret = webhookCall({ 'x-roboflow-signature': sign(SECRET, t, body) }, body, {});
 		await trigger.webhook.call(noSecret.ctx);
 		assert.equal(noSecret.sent.status, 401);
-	});
-});
-
-describe('RoboFlow Poll Trigger', () => {
-	const poll = new RoboFlowPollTrigger();
-	const params = { events: ['ticket.created', 'order.created'] };
-
-	it('starts from now on the first check, then returns every new event and moves the cursor', async () => {
-		const staticData = {};
-		const first = context({ params, staticData, routes: { 'GET /events': () => ({ events: [], next_cursor: 'c1_10_0', has_more: false }) } });
-		assert.equal(await poll.poll.call(first), null);
-		assert.deepEqual(first.calls[0].qs, { after: 'latest', types: 'order.created,ticket.created' });
-		assert.deepEqual(staticData, { cursor: 'c1_10_0', types: 'order.created,ticket.created' });
-
-		const pages = {
-			c1_10_0: { events: [{ id: 'e1' }, { id: 'e2' }], next_cursor: 'c1_12_0', has_more: true },
-			c1_12_0: { events: [{ id: 'e3' }], next_cursor: 'c1_13_0', has_more: false },
-		};
-		const next = context({ params, staticData, routes: { 'GET /events': (r) => pages[r.qs.after] } });
-		const out = await poll.poll.call(next);
-		assert.deepEqual(out[0].map((i) => i.json.id), ['e1', 'e2', 'e3']);
-		assert.equal(staticData.cursor, 'c1_13_0');
-
-		const quiet = context({ params, staticData, routes: { 'GET /events': () => ({ events: [], next_cursor: 'c1_13_0', has_more: false }) } });
-		assert.equal(await poll.poll.call(quiet), null);
-	});
-
-	it('starts again from now when the chosen events change', async () => {
-		const staticData = { cursor: 'c1_5_0', types: 'order.created' };
-		const ctx = context({ params, staticData, routes: { 'GET /events': () => ({ events: [{ id: 'old' }], next_cursor: 'c1_9_0' }) } });
-		assert.equal(await poll.poll.call(ctx), null);
-		assert.equal(ctx.calls[0].qs.after, 'latest');
-		assert.equal(staticData.cursor, 'c1_9_0');
-	});
-
-	it('shows one stored event in a test run without moving the cursor', async () => {
-		const staticData = { cursor: 'c1_5_0', types: 'order.created,ticket.created' };
-		const ctx = context({
-			params,
-			staticData,
-			mode: 'manual',
-			routes: { 'GET /events': () => ({ events: [{ id: 'e1' }, { id: 'e2' }], next_cursor: 'c1_9_0' }) },
-		});
-		const out = await poll.poll.call(ctx);
-		assert.deepEqual(out[0].map((i) => i.json.id), ['e2']);
-		assert.equal(staticData.cursor, 'c1_5_0');
 	});
 });
 

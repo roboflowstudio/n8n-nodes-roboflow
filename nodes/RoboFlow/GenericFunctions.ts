@@ -7,7 +7,6 @@ import type {
 	IHttpRequestOptions,
 	ILoadOptionsFunctions,
 	INodePropertyOptions,
-	IPollFunctions,
 	JsonObject, INode
 } from 'n8n-workflow';
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
@@ -41,7 +40,7 @@ export const EVENT_OPTIONS: INodePropertyOptions[] = [
 
 export const EVENT_TYPES: string[] = EVENT_OPTIONS.map((o) => String(o.value));
 
-type RequestContext = IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions | IPollFunctions;
+type RequestContext = IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions;
 
 /** The address of the RoboFlow app, without a trailing slash. */
 export function normalizeBaseUrl(raw: unknown): string {

@@ -57,7 +57,7 @@ export class RoboFlowTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'RoboFlow must reach this n8n over the internet (n8n Cloud or n8n on a server with a public https address). For n8n on your own computer use the RoboFlow Studio Poll Trigger. The API key needs "Add and remove webhooks".',
+					'RoboFlow must reach this n8n over the internet (n8n Cloud or n8n on a server with a public https address). The API key needs "Add and remove webhooks".',
 				name: 'notice',
 				type: 'notice',
 				default: '',

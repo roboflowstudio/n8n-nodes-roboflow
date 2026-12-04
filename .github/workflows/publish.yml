@@ -17,26 +17,11 @@
 #
 # ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
 #
-# Option A — OIDC Trusted Publishing (recommended, no long-lived secrets):
-#   1. Log in to npmjs.com and open your package's settings.
-#   2. Open the package's Settings → "Trusted publishing" → GitHub Actions.
-#   3. Select GitHub Actions and fill in:
-#        Repository owner: roboflowstudio
-#        Repository name:  n8n-nodes-roboflowstudio
-#        Workflow name:    publish.yml
-#        Environment:      npm
-#   4. Leave the NPM_TOKEN secret unset in this repository. GitHub's OIDC
-#      token is used instead — no secret ever touches your repo settings.
+# Trusted publishing (OIDC), no npm token anywhere. npm package settings → Trusted publisher → GitHub
+# Actions: owner roboflowstudio, repository n8n-nodes-roboflowstudio, workflow publish.yml,
+# environment npm. Publishing access is "Require two-factor authentication and disallow tokens".
 #
-# Option B — npm Automation Token (fallback):
-#   1. On npmjs.com: Access Tokens → Generate New Token → Granular Access Token.
-#      Scope it to this package with "Read and write" publish permission.
-#   2. In GitHub: Settings → Environments → npm → Add environment secret.
-#      Name it NPM_TOKEN and paste the token value. Delete it once trusted
-#      publishing (Option A) is set up.
-#
-# Both options work with --provenance. Provenance is signed by GitHub's OIDC
-# infrastructure regardless of how npm authentication is handled.
+# Provenance is signed by GitHub's OIDC infrastructure.
 #
 # ─── TAG CONVENTION ────────────────────────────────────────────────────────────
 #
@@ -66,7 +51,7 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
-    # The "npm" environment only accepts version tags, and holds NPM_TOKEN when one is used.
+    # The "npm" environment only accepts version tags and needs the owner's approval.
     environment: npm
 
     permissions:
@@ -96,15 +81,6 @@ jobs:
         run: 'npm test'
 
       - name: Release
-        # Publishes to npm with a provenance attestation (requires id-token: write above).
-        # Lint and build run automatically as part of the release process.
-        #
-        # Option A (OIDC): leave NPM_TOKEN unset — the token step is skipped and
-        #   npm uses the OIDC exchange instead.
-        # Option B (token): set NPM_TOKEN in repo secrets — it is written to
-        #   .npmrc here before publishing.
-        run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # Publishes to npm with a provenance attestation through trusted publishing (OIDC, needs
+        # id-token: write above). Lint and build run as part of the release.
+        run: 'npm run release'

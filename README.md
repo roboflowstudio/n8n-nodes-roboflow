@@ -28,21 +28,13 @@ Use them to start workflows when an order, ticket or message arrives, to answer 
 | Node | What it does |
 |---|---|
 | **RoboFlow Studio Trigger** | Starts the workflow the moment an event happens. RoboFlow calls n8n, so n8n must have a public https address. The node adds its webhook in RoboFlow when you publish the workflow and removes it when you unpublish it. Every call is checked with its signature. |
-| **RoboFlow Studio Poll Trigger** | Checks RoboFlow for new events on a schedule you choose. Works anywhere, n8n on your own computer included. |
 | **RoboFlow Studio** | Gets and answers chats, creates and updates orders and tickets, and writes rows to sheets. It can also be used as a tool by an n8n AI Agent. |
 
 Events: Order Created, Order Updated, Ticket Created, Ticket Updated, Message Received, Message Reply Needed, Message Sent, Conversation Taken Over, Conversation Handed Back, Conversation Flagged as Bot, Comment Received, Credits Low.
 
 ## Installation
 
-**From the nodes panel** (n8n Cloud and self-hosted, once n8n has verified the package): open a workflow, click **+**, search for "RoboFlow Studio" and click **Install** under **More from the community**. Only the instance owner or an admin can install.
-
-**By package name** (self-hosted n8n):
-
-1. Current n8n only installs verified packages by default, so **Settings → Community nodes** shows no **Install** button. To allow this package before it is verified, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n.
-2. Open **Settings → Community nodes → Install**, enter `n8n-nodes-roboflowstudio`, tick the risk notice and click **Install**.
-
-See the n8n [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+Open a workflow in n8n (Cloud or self-hosted), click **+**, search for "RoboFlow Studio" and click **Install**. Only the instance owner or an admin can install. See the n8n [community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
@@ -52,7 +44,6 @@ See the n8n [community nodes guide](https://docs.n8n.io/integrations/community-n
    | To use | Tick |
    |---|---|
    | RoboFlow Studio Trigger | Add and remove webhooks |
-   | RoboFlow Studio Poll Trigger | Read events |
    | Get a conversation, order or ticket; the sheet lists | Read the project |
    | Send Message | Send messages |
    | Take Over, Hand Back | Take over and hand back chats |
@@ -64,17 +55,9 @@ See the n8n [community nodes guide](https://docs.n8n.io/integrations/community-n
 
 Revoking the key in RoboFlow stops every workflow that uses it.
 
-## Which trigger to use
+## Where n8n must run
 
-| Your n8n | Use |
-|---|---|
-| n8n Cloud | RoboFlow Studio Trigger |
-| n8n on a server with a public https address | RoboFlow Studio Trigger |
-| n8n on your own computer, or behind a firewall | RoboFlow Studio Poll Trigger |
-
-RoboFlow refuses webhook addresses on a private network (for example `localhost` or `192.168.x.x`); the error says to use the Poll Trigger.
-
-The Poll Trigger starts from the moment the workflow is published; it never replays older events. RoboFlow keeps events for 7 days, so a workflow that was off for longer than that misses the oldest ones.
+RoboFlow calls n8n, so n8n must be reachable from the internet: n8n Cloud, or n8n on a server with a public https address. RoboFlow refuses webhook addresses on a private network (for example `localhost` or `192.168.x.x`).
 
 Webhooks added by the node show on the RoboFlow Integrations page as "Added by the n8n node" and count toward the plan's connection limit. **Message Reply Needed** (n8n answers the customers instead of the AI) is on the Developer and God plans, and one connection per project may use it.
 
