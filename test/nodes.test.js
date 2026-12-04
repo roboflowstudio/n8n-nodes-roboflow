@@ -89,6 +89,27 @@ describe('helpers', () => {
 		assert.equal(lib.statusOf({}), 0);
 	});
 
+	it('shows RoboFlow\'s own reason when n8n already wrapped the failed call (403 on publish)', async () => {
+		const { NodeApiError } = require('n8n-workflow');
+		const node = { id: 'node-1', name: 'RoboFlow Studio Trigger', type: 'roboFlowTrigger', typeVersion: 1, parameters: {} };
+		// What n8n's httpRequestWithAuthentication throws for a 403: a NodeApiError around the HTTP error
+		const httpError = Object.assign(new Error('Request failed with status code 403'), {
+			response: { status: 403, data: { error: 'INSUFFICIENT_SCOPE', message: 'This key needs the "webhooks:write" scope.' } },
+		});
+		const wrapped = new NodeApiError(node, httpError, { httpCode: '403' });
+		assert.equal(wrapped.message, 'Forbidden - perhaps check your credentials?');
+		const ctx = context({ extra: { getNode: () => node } });
+		ctx.helpers.httpRequestWithAuthentication = async () => {
+			throw wrapped;
+		};
+		await assert.rejects(lib.roboFlowRequest.call(ctx, 'POST', '/webhooks', { body: {} }), (error) => {
+			assert.equal(error.message, 'This key needs the "webhooks:write" scope.');
+			assert.equal(error.description, 'RoboFlow error code: INSUFFICIENT_SCOPE');
+			assert.equal(lib.statusOf(error), 403);
+			return true;
+		});
+	});
+
 	it('offers every event the API accepts for webhooks', () => {
 		assert.deepEqual([...lib.EVENT_TYPES].sort(), [
 			'comment.received',

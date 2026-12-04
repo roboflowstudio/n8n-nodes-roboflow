@@ -66,9 +66,16 @@ export function apiProblem(error: unknown): { code: string; message: string } | 
 	const e = error as {
 		response?: { body?: unknown; data?: unknown };
 		cause?: { response?: { body?: unknown; data?: unknown } };
-		description?: unknown;
+		context?: { data?: unknown };
 	};
-	const candidates = [e?.response?.body, e?.response?.data, e?.cause?.response?.body, e?.cause?.response?.data];
+	// n8n's request helpers already wrap a failed call in a NodeApiError, which keeps the body in context.data
+	const candidates = [
+		e?.response?.body,
+		e?.response?.data,
+		e?.context?.data,
+		e?.cause?.response?.body,
+		e?.cause?.response?.data,
+	];
 	for (const candidate of candidates) {
 		let body = candidate;
 		if (typeof body === 'string') {
@@ -114,6 +121,17 @@ export async function roboFlowRequest(
 		return response && typeof response === 'object' ? (response as IDataObject) : {};
 	} catch (error) {
 		const problem = apiProblem(error);
+		// n8n already wrapped the failure in a NodeApiError with a generic text such as "Forbidden - perhaps
+		// check your credentials?", and wrapping it again hands back that same error. Put RoboFlow's own
+		// answer on it instead, so the user sees what to fix (for example the scope the key is missing).
+		if (error instanceof NodeApiError) {
+			if (problem) {
+				error.message = problem.message;
+				error.description = problem.code ? `RoboFlow error code: ${problem.code}` : undefined;
+			}
+			// NodeApiError hands an existing NodeApiError back as it is, so this throws the updated one
+			throw new NodeApiError(this.getNode(), error as unknown as JsonObject);
+		}
 		throw new NodeApiError(this.getNode(), error as JsonObject, {
 			message: problem ? problem.message : undefined,
 			description: problem?.code ? `RoboFlow error code: ${problem.code}` : undefined,

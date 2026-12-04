@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-roboflowstudio",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "n8n nodes for RoboFlow Studio: start workflows from orders, tickets and chats, answer customers, and update sheets.",
 	"license": "MIT",
 	"homepage": "https://github.com/roboflowstudio/n8n-nodes-roboflowstudio#readme",

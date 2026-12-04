@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Errors from RoboFlow now show RoboFlow's own reason in n8n (for example which scope the API key is missing) instead of n8n's generic "Forbidden - perhaps check your credentials?".
+
 ## 0.2.0
 
 - Removed the RoboFlow Studio Poll Trigger. RoboFlow no longer offers pulling events (`GET /v1/events` and the "Read events" key scope are gone): RoboFlow calls n8n with signed webhooks, so n8n must be reachable from the internet (n8n Cloud or a server with a public https address). Use the RoboFlow Studio Trigger instead.
